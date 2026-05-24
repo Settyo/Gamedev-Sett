@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dedyuhbtjqhs6"]
+
+[ext_resource type="Texture2D" uid="uid://df4lduo0ubhh4" path="res://Rectangle 80.png" id="1_ms5cr"]
+[ext_resource type="Script" uid="uid://bttk7ou4s2am1" path="res://character_body_2d.gd" id="2_1u75a"]
+[ext_resource type="Texture2D" uid="uid://shbheedepo44" path="res://Group 5.png" id="2_cery3"]
+[ext_resource type="Texture2D" uid="uid://dvd4xukpn1jnj" path="res://Frame 5.png" id="3_cery3"]
+[ext_resource type="PackedScene" uid="uid://bit5dsxn0ksrr" path="res://kill_zone.tscn" id="6_x20wr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1u75a"]
+radius = 21.0
+height = 50.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_egp3a"]
+
+[node name="My World" type="Node2D" unique_id=1685113605]
+
+[node name="CanvasLayer" type="Parallax2D" parent="." unique_id=1613567566]
+scroll_scale = Vector2(0, 0)
+
+[node name="Rectangle80" type="Sprite2D" parent="CanvasLayer" unique_id=793088605]
+position = Vector2(539, 361)
+scale = Vector2(1.115, 1.115)
+texture = ExtResource("1_ms5cr")
+
+[node name="Sprite2D" type="StaticBody2D" parent="." unique_id=968585694]
+position = Vector2(1274, 361)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=215537810]
+position = Vector2(-734, 0)
+texture = ExtResource("3_cery3")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D" unique_id=1454138404]
+position = Vector2(-734, 0)
+polygon = PackedVector2Array(540, 360, 540, -157, 360, -157, 360, -106, 475, -106, 475, 178, 249, 180, 249, 300, -188.1, 300, -190, 249.90002, -190, 247, -297.1, 247, -299.1, 195, -477, 195, -477, 43, -382, 43, -382, -16, -540, -16, -540, 360)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D" unique_id=1156631236]
+position = Vector2(-734, 0)
+polygon = PackedVector2Array(148, -54, 148, -8, 254, -10, 257.09998, -10, 255, -51.100006, 255, -54)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D" unique_id=434681258]
+position = Vector2(-734, 0)
+polygon = PackedVector2Array(-42, 24, -42, 70, 64, 68, 67.099976, 68, 65, 26.899994, 65, 24)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Sprite2D" unique_id=1016600221]
+position = Vector2(-734, 0)
+polygon = PackedVector2Array(-235, 101, -235, 147, -129, 145, -125.899994, 145, -128, 103.899994, -128, 101)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=277671872]
+position = Vector2(50, 295)
+script = ExtResource("2_1u75a")
+JUMP_VELOCITY = -500.0
+
+[node name="Tiny" type="Sprite2D" parent="CharacterBody2D" unique_id=526140931]
+position = Vector2(0, -1)
+texture = ExtResource("2_cery3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1695348807]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_1u75a")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=708378455]
+position = Vector2(1, -7)
+limit_left = 0
+limit_top = 0
+limit_bottom = 720
+limit_smoothed = true
+
+[node name="KillZone" parent="." unique_id=1970768223 instance=ExtResource("6_x20wr")]
+position = Vector2(37, 877)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=976974969]
+position = Vector2(0, 65)
+shape = SubResource("WorldBoundaryShape2D_egp3a")
